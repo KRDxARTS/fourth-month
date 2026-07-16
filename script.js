@@ -371,8 +371,8 @@ let closingIndex = 0;
 // The music button and the "relive the journey" restart both keep
 // working the same either way.
 
-const CUSTOM_TRACK_URL = null;
-const CUSTOM_TRACK_VOLUME = 0.5;
+const CUSTOM_TRACK_URL = "assets/audio/song.mp3";
+const CUSTOM_TRACK_VOLUME = 0.7;
 
 let customAudioElement;
 
