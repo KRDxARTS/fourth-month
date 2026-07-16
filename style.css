@@ -1,0 +1,1345 @@
+/* -----------------------------
+   LITTLE LADY
+   style.css
+------------------------------ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#050814;
+    font-family:'Cormorant Garamond',serif;
+}
+
+#background,
+#backgroundB{
+    position:fixed;
+    inset:0;
+    background-image:url("assets/images/01_night_sky_overlook.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    transform:scale(1.08);
+    opacity:0;
+    animation:cameraFloat 35s ease-in-out infinite;
+    transition:
+        opacity 2.4s ease,
+        transform 3.2s ease,
+        filter 3.2s ease;
+    will-change:transform, filter, opacity;
+}
+
+#backgroundB{
+    background-image:none;
+}
+
+#background.active,
+#backgroundB.active{
+    opacity:1;
+}
+
+#overlay{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 50% 38%, rgba(255,214,210,.16), transparent 28%),
+        radial-gradient(circle at 78% 68%, rgba(255,188,122,.12), transparent 30%),
+        linear-gradient(rgba(2,4,14,.74), rgba(30,12,28,.48), rgba(2,4,14,.84));
+    pointer-events:none;
+}
+
+#aurora,
+#moonBloom,
+#sceneAtmosphere,
+#burstLayer,
+#heartbeat{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+#aurora{
+    background:
+        linear-gradient(
+            115deg,
+            transparent 6%,
+            rgba(255,160,190,.22) 26%,
+            rgba(126,211,255,.16) 44%,
+            rgba(255,214,145,.18) 60%,
+            transparent 84%
+        );
+    mix-blend-mode:screen;
+    opacity:.45;
+    filter:blur(34px);
+    transform:translateX(-12%) skewX(-12deg);
+    animation:auroraDrift 18s ease-in-out infinite;
+    will-change:transform, opacity;
+}
+
+#moonBloom{
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(255,245,218,.34),
+            rgba(255,190,205,.16) 16%,
+            transparent 38%
+        );
+    mix-blend-mode:screen;
+    opacity:.65;
+    animation:moonBreath 9s ease-in-out infinite;
+    will-change:transform, opacity;
+}
+
+#heartbeat{
+    background:
+        radial-gradient(
+            circle at 50% 54%,
+            rgba(255,133,158,.22),
+            rgba(255,133,158,.07) 21%,
+            transparent 47%
+        );
+    mix-blend-mode:screen;
+    opacity:.28;
+    animation:heartPulse 4.8s ease-in-out infinite;
+    will-change:transform, opacity;
+}
+
+#sceneAtmosphere,
+#burstLayer{
+    overflow:hidden;
+    contain:layout paint style;
+}
+
+#sceneAtmosphere{
+    mix-blend-mode:screen;
+    z-index:3;
+}
+
+#burstLayer{
+    z-index:15;
+}
+
+#sceneAtmosphere::before,
+#sceneAtmosphere::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:
+        opacity 1.8s ease,
+        transform 1.8s ease;
+    will-change:transform, opacity;
+}
+
+body.scene-0 #sceneAtmosphere::before{
+    background:
+        radial-gradient(circle at 50% 28%, rgba(255,238,199,.16), transparent 20%),
+        radial-gradient(circle at 18% 72%, rgba(255,192,214,.09), transparent 18%);
+    opacity:.65;
+    animation:sceneSkyBreath 10s ease-in-out infinite;
+}
+
+body.scene-2 #sceneAtmosphere::before{
+    background:
+        radial-gradient(circle at 24% 68%, rgba(255,174,199,.26), transparent 12%),
+        radial-gradient(circle at 73% 62%, rgba(255,220,158,.2), transparent 15%),
+        radial-gradient(circle at 48% 80%, rgba(255,255,255,.12), transparent 28%);
+    opacity:.74;
+    animation:gardenBloom 7s ease-in-out infinite;
+}
+
+body.scene-4 #sceneAtmosphere::before{
+    background:
+        linear-gradient(120deg, transparent 18%, rgba(255,232,176,.2) 45%, transparent 58%),
+        linear-gradient(58deg, transparent 24%, rgba(255,190,214,.13) 48%, transparent 62%);
+    opacity:.62;
+    animation:promiseBridge 9s ease-in-out infinite;
+}
+
+body.scene-5 #sceneAtmosphere::before{
+    background:
+        radial-gradient(circle at 50% 22%, rgba(255,238,194,.22), transparent 16%),
+        radial-gradient(circle at 42% 58%, rgba(255,255,255,.12), transparent 10%),
+        radial-gradient(circle at 65% 50%, rgba(255,213,156,.13), transparent 12%);
+    opacity:.72;
+    animation:castleGlow 6.5s ease-in-out infinite;
+}
+
+body.scene-6 #sceneAtmosphere::before{
+    background:
+        radial-gradient(circle at 50% 40%, rgba(255,220,170,.22), transparent 20%),
+        radial-gradient(circle at 30% 70%, rgba(255,196,150,.14), transparent 18%);
+    opacity:.6;
+    animation:castleGlow 7.5s ease-in-out infinite;
+}
+
+body.scene-7 #sceneAtmosphere::before{
+    background:
+        linear-gradient(115deg, transparent 20%, rgba(255,196,214,.2) 46%, transparent 60%),
+        linear-gradient(60deg, transparent 26%, rgba(255,214,170,.14) 50%, transparent 64%);
+    opacity:.62;
+    animation:promiseBridge 8.5s ease-in-out infinite;
+}
+
+body.scene-8 #sceneAtmosphere::before{
+    background:
+        radial-gradient(circle at 30% 64%, rgba(190,200,255,.24), transparent 14%),
+        radial-gradient(circle at 72% 56%, rgba(215,190,255,.18), transparent 16%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,.1), transparent 26%);
+    opacity:.7;
+    animation:gardenBloom 7.5s ease-in-out infinite;
+}
+
+body.scene-9 #sceneAtmosphere::before{
+    background:
+        radial-gradient(circle at 50% 30%, rgba(170,225,220,.18), transparent 20%),
+        radial-gradient(circle at 22% 68%, rgba(140,210,230,.12), transparent 18%);
+    opacity:.62;
+    animation:sceneSkyBreath 9s ease-in-out infinite;
+}
+
+body.scene-10 #sceneAtmosphere::before{
+    background:
+        radial-gradient(circle at 50% 38%, rgba(255,228,197,.26), transparent 22%),
+        radial-gradient(circle at 36% 64%, rgba(255,154,180,.16), transparent 18%),
+        radial-gradient(circle at 70% 66%, rgba(185,224,255,.14), transparent 20%);
+    opacity:.88;
+    animation:finaleAura 7.5s ease-in-out infinite;
+}
+
+body.scene-11 #sceneAtmosphere::before{
+    background:
+        radial-gradient(circle at 50% 34%, rgba(210,220,255,.26), transparent 22%),
+        radial-gradient(circle at 32% 66%, rgba(180,190,255,.16), transparent 18%),
+        radial-gradient(circle at 74% 60%, rgba(255,214,190,.14), transparent 20%);
+    opacity:.9;
+    animation:finaleAura 8s ease-in-out infinite;
+}
+
+.scene-orb{
+    position:absolute;
+    width:var(--orb-size);
+    height:var(--orb-size);
+    left:var(--orb-left);
+    top:var(--orb-top);
+    border-radius:50%;
+    background:rgba(255,245,220,.82);
+    box-shadow:
+        0 0 12px rgba(255,245,220,.8),
+        0 0 32px rgba(255,154,180,.38);
+    opacity:0;
+    animation:sceneOrbFloat var(--orb-duration) ease-in-out infinite;
+    animation-delay:var(--orb-delay);
+    will-change:transform, opacity;
+}
+
+.burst-spark{
+    position:fixed;
+    left:var(--burst-x);
+    top:var(--burst-y);
+    width:var(--burst-size);
+    height:var(--burst-size);
+    border-radius:50%;
+    background:var(--burst-color);
+    box-shadow:
+        0 0 12px var(--burst-color),
+        0 0 28px rgba(255,214,145,.34);
+    transform:translate(-50%,-50%);
+    animation:burstDrift .95s ease-out forwards;
+    will-change:transform, opacity;
+}
+
+.burst-petal{
+    position:fixed;
+    left:var(--burst-x);
+    top:var(--burst-y);
+    width:10px;
+    height:15px;
+    border-radius:80% 20% 70% 30%;
+    background:linear-gradient(135deg, #fff8ef, #ffc3d2);
+    box-shadow:0 0 16px rgba(255,174,195,.36);
+    transform:translate(-50%,-50%) rotate(var(--burst-rotate));
+    animation:burstPetal 1.25s ease-out forwards;
+    will-change:transform, opacity;
+}
+
+.finale-petal,
+.finale-star{
+    position:fixed;
+    left:var(--finale-left);
+    top:-10vh;
+    pointer-events:none;
+    will-change:transform, opacity;
+}
+
+.finale-petal{
+    width:13px;
+    height:19px;
+    border-radius:80% 20% 70% 30%;
+    background:linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,184,203,.72));
+    box-shadow:0 0 18px rgba(255,174,195,.34);
+    animation:finalePetalFall var(--finale-duration) linear forwards;
+}
+
+.finale-star{
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:#fff8e8;
+    box-shadow:
+        0 0 10px #fff8e8,
+        0 0 26px rgba(255,198,210,.7);
+    animation:finaleStarFloat var(--finale-duration) ease-in-out forwards;
+}
+
+#stars,
+#fireflies,
+#petals,
+#particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    contain:layout paint style;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:.15;
+    animation:twinkle ease-in-out infinite;
+    will-change:transform, opacity;
+}
+
+.star.large{
+    width:4px;
+    height:4px;
+    opacity:.4;
+    box-shadow:
+        0 0 10px white,
+        0 0 25px white;
+}
+
+.star.blush{
+    background:#ffd0dc;
+    box-shadow:
+        0 0 12px #ffd0dc,
+        0 0 28px rgba(255,176,200,.75);
+}
+
+#story{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    z-index:10;
+}
+
+#line{
+    color:#fffaf4;
+    font-weight:500;
+    font-size:clamp(24px,2.6vw,44px);
+    line-height:1.7;
+    letter-spacing:1px;
+    max-width:820px;
+    background:
+        linear-gradient(135deg, rgba(40,18,38,.58), rgba(4,7,18,.44));
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    padding:30px 46px;
+    border-radius:18px;
+    box-shadow:
+        0 0 60px rgba(0,0,0,.35),
+        0 0 42px rgba(255,146,172,.18),
+        inset 0 0 0 1px rgba(255,224,205,.12);
+    text-shadow:
+        0 2px 10px rgba(0,0,0,.6),
+        0 0 20px rgba(255,226,204,.34);
+    opacity:0;
+    transform:translateY(12px) scale(.985);
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+    will-change:transform, opacity;
+}
+
+#line.typing::after{
+    content:"";
+    display:inline-block;
+    width:2px;
+    height:1em;
+    margin-left:3px;
+    vertical-align:-.15em;
+    background:rgba(255,250,244,.85);
+    animation:cursorBlink .85s steps(1) infinite;
+}
+
+@keyframes cursorBlink{
+    0%,49%{ opacity:1; }
+    50%,100%{ opacity:0; }
+}
+
+#line.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+#line.climax{
+    animation:lineClimaxPulse .86s ease-in-out infinite;
+}
+
+@keyframes lineClimaxPulse{
+    0%,100%{
+        box-shadow:
+            0 0 60px rgba(0,0,0,.35),
+            0 0 42px rgba(255,146,172,.18),
+            inset 0 0 0 1px rgba(255,224,205,.12);
+    }
+    20%{
+        box-shadow:
+            0 0 70px rgba(255,110,150,.4),
+            0 0 60px rgba(255,146,172,.32),
+            inset 0 0 0 1px rgba(255,200,215,.28);
+    }
+    48%{
+        box-shadow:
+            0 0 74px rgba(255,110,150,.34),
+            0 0 64px rgba(255,146,172,.26),
+            inset 0 0 0 1px rgba(255,200,215,.22);
+    }
+}
+
+#ending{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:50px 40px;
+    z-index:20;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 2.5s ease;
+}
+
+#ending.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+#endingCard{
+    position:relative;
+    width:min(820px,88vw);
+    max-height:86vh;
+    overflow:auto;
+    background:
+        linear-gradient(145deg, rgba(42,19,38,.68), rgba(4,7,18,.54));
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-radius:18px;
+    padding:48px 54px;
+    box-shadow:
+        0 0 80px rgba(0,0,0,.4),
+        0 0 70px rgba(255,146,172,.2),
+        inset 0 0 0 1px rgba(255,225,197,.11);
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    transition:width .9s ease;
+    will-change:transform, box-shadow;
+}
+
+#endingCard::-webkit-scrollbar{
+    display:none;
+}
+
+#ending::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:min(900px,92vw);
+    height:min(620px,84vh);
+    transform:translate(-50%,-50%) scale(.96);
+    border-radius:50%;
+    background:
+        radial-gradient(circle, rgba(255,198,210,.18), transparent 58%);
+    opacity:0;
+    z-index:-2;
+    pointer-events:none;
+}
+
+#ending.show #endingCard{
+    animation:endingCardBreath 9s ease-in-out infinite;
+}
+
+#ending.show::after{
+    opacity:1;
+    animation:endingAuraBreath 10s ease-in-out infinite;
+}
+
+#endingHeart{
+    font-size:42px;
+    margin-bottom:18px;
+    opacity:.9;
+    text-shadow:0 0 18px rgba(255,215,180,.6);
+    animation:heartGlow 3s ease-in-out infinite;
+    cursor:pointer;
+    transition:
+        transform .35s ease,
+        text-shadow .35s ease,
+        opacity .35s ease;
+}
+
+#endingHeart:hover,
+#endingHeart:focus{
+    outline:none;
+    opacity:1;
+    transform:translateY(-2px) scale(1.08);
+    text-shadow:
+        0 0 18px rgba(255,245,220,.82),
+        0 0 42px rgba(255,145,173,.58);
+}
+
+#endingTitle{
+    color:#fff2df;
+    font-weight:600;
+    font-size:clamp(28px,4vw,48px);
+    letter-spacing:2px;
+    text-shadow:
+        0 2px 10px rgba(0,0,0,.6),
+        0 0 22px rgba(255,225,180,.5),
+        0 0 42px rgba(255,145,173,.38);
+    margin-bottom:26px;
+}
+
+#ending.show #endingTitle{
+    animation:endingTextGlow 8s ease-in-out infinite;
+}
+
+#endingMessage{
+    color:white;
+    font-weight:500;
+    font-size:clamp(19px,2vw,27px);
+    line-height:1.75;
+    max-width:640px;
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.6),
+        0 0 16px rgba(255,255,255,.2);
+    margin-bottom:22px;
+}
+
+#endingSecret{
+    color:#fff1e6;
+    font-style:italic;
+    font-size:clamp(16px,1.45vw,20px);
+    line-height:1.6;
+    max-width:600px;
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    text-shadow:
+        0 2px 8px rgba(0,0,0,.55),
+        0 0 18px rgba(255,198,210,.3);
+    transition:
+        max-height 1.2s ease,
+        opacity 1.2s ease,
+        margin-bottom 1.2s ease;
+}
+
+#endingSecret.show{
+    max-height:170px;
+    opacity:.96;
+    margin-bottom:24px;
+}
+
+#endingSignature{
+    color:#ffd4df;
+    font-style:italic;
+    font-size:clamp(17px,1.6vw,22px);
+    text-shadow:0 2px 6px rgba(0,0,0,.5);
+    opacity:.9;
+    margin-bottom:44px;
+}
+
+#restartBtn{
+    background:transparent;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:30px;
+    padding:10px 26px;
+    color:rgba(255,255,255,.75);
+    font-family:'Cormorant Garamond',serif;
+    font-size:16px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:
+        opacity .4s,
+        border-color .4s,
+        color .4s;
+}
+
+#restartBtn:hover{
+    color:white;
+    border-color:rgba(255,255,255,.7);
+}
+
+.firefly{
+    position:absolute;
+    left:0;
+    top:0;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#FFD76A;
+    box-shadow:
+        0 0 8px #FFD76A,
+        0 0 18px #FFD76A,
+        0 0 30px rgba(255,215,106,.7);
+    transform:translate3d(-20px,-20px,0) scale(.8);
+    opacity:.82;
+    will-change:transform, opacity;
+}
+
+.petal{
+    position:absolute;
+    top:-12vh;
+    width:12px;
+    height:18px;
+    border-radius:80% 20% 70% 30%;
+    background:
+        radial-gradient(
+            circle at 30% 28%,
+            rgba(255,255,255,.95),
+            rgba(255,198,210,.82) 38%,
+            rgba(255,134,162,.58) 100%
+        );
+    box-shadow:0 0 14px rgba(255,174,195,.34);
+    opacity:.5;
+    transform:rotate(20deg);
+    animation:fallPetal linear infinite;
+    will-change:transform, opacity;
+}
+
+.particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:#fff5df;
+    opacity:.28;
+    animation:floatParticle linear infinite;
+    will-change:transform;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 50% 100%, rgba(255,255,255,.10), transparent 60%);
+    animation:fog 20s ease-in-out infinite;
+    pointer-events:none;
+}
+
+#flash{
+    position:fixed;
+    inset:0;
+    background:transparent;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1.8s ease;
+    z-index:6;
+    overflow:hidden;
+    mix-blend-mode:screen;
+}
+
+#flash.active{
+    opacity:.55;
+}
+
+#flash::before,
+#flash::after{
+    content:"";
+    position:absolute;
+    inset:-20%;
+    opacity:0;
+    pointer-events:none;
+}
+
+#flash.transition-sky{
+    background:
+        radial-gradient(circle at 50% 46%, rgba(205,222,255,.5), rgba(205,222,255,0) 62%);
+}
+
+#flash.transition-sky::before{
+    background:
+        repeating-conic-gradient(from 0deg, transparent 0deg 10deg, rgba(210,225,255,.28) 11deg 16deg, transparent 17deg 30deg);
+    opacity:.4;
+    animation:transitionSpin 2.1s ease-out forwards;
+}
+
+#flash.transition-gate{
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255,226,170,.55), rgba(255,226,170,0) 60%);
+}
+
+#flash.transition-gate::before{
+    background:
+        repeating-conic-gradient(from 0deg, transparent 0deg 12deg, rgba(255,218,176,.3) 13deg 19deg, transparent 20deg 32deg);
+    opacity:.38;
+    animation:transitionSpin 2s ease-out forwards;
+}
+
+#flash.transition-petals{
+    background:
+        radial-gradient(circle at 50% 52%, rgba(255,190,208,.5), rgba(255,190,208,0) 58%);
+}
+
+#flash.transition-petals::before{
+    background:
+        linear-gradient(115deg, transparent 32%, rgba(255,165,190,.34) 50%, transparent 68%);
+    opacity:.5;
+    animation:transitionSweep 2.1s ease-out forwards;
+}
+
+#flash.transition-water{
+    background:
+        radial-gradient(circle at 50% 55%, rgba(160,210,255,.5), rgba(160,210,255,0) 60%);
+}
+
+#flash.transition-water::before{
+    background:
+        repeating-radial-gradient(ellipse at 50% 64%, rgba(126,197,255,.16) 0 2px, transparent 4px 40px);
+    opacity:.42;
+    animation:transitionRipple 2.2s ease-out forwards;
+}
+
+#flash.transition-bridge{
+    background:
+        radial-gradient(circle at 50% 48%, rgba(255,205,140,.5), rgba(255,205,140,0) 60%);
+}
+
+#flash.transition-bridge::before{
+    background:
+        linear-gradient(120deg, transparent 26%, rgba(255,205,122,.32) 50%, transparent 74%);
+    opacity:.45;
+    animation:transitionSweep 2.2s ease-out forwards;
+}
+
+#flash.transition-castle,
+#flash.transition-final{
+    background:
+        radial-gradient(circle at 50% 40%, rgba(255,226,190,.55), rgba(255,226,190,0) 62%);
+}
+
+#flash.transition-castle::before,
+#flash.transition-final::before{
+    background:
+        radial-gradient(circle at 50% 24%, rgba(255,236,180,.42), transparent 22%);
+    opacity:.5;
+    animation:transitionAscend 2.2s ease-out forwards;
+}
+
+#flash.transition-library{
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255,214,160,.5), rgba(255,214,160,0) 58%);
+}
+
+#flash.transition-library::before{
+    background:
+        linear-gradient(112deg, transparent 30%, rgba(255,200,150,.3) 50%, transparent 70%);
+    opacity:.42;
+    animation:transitionSweep 2.1s ease-out forwards;
+}
+
+#flash.transition-station{
+    background:
+        radial-gradient(circle at 50% 48%, rgba(255,196,214,.5), rgba(255,196,214,0) 58%);
+}
+
+#flash.transition-station::before{
+    background:
+        repeating-conic-gradient(from 0deg, transparent 0deg 11deg, rgba(255,210,175,.26) 12deg 17deg, transparent 18deg 30deg);
+    opacity:.36;
+    animation:transitionSpin 2.1s ease-out forwards;
+}
+
+#flash.transition-starbridge{
+    background:
+        radial-gradient(circle at 50% 45%, rgba(190,200,255,.52), rgba(190,200,255,0) 60%);
+}
+
+#flash.transition-starbridge::before{
+    background:
+        repeating-conic-gradient(from 0deg, transparent 0deg 10deg, rgba(210,200,255,.3) 11deg 16deg, transparent 17deg 30deg);
+    opacity:.4;
+    animation:transitionSpin 2.2s ease-out forwards;
+}
+
+#flash.transition-forest{
+    background:
+        radial-gradient(circle at 50% 52%, rgba(150,220,215,.48), rgba(150,220,215,0) 58%);
+}
+
+#flash.transition-forest::before{
+    background:
+        repeating-radial-gradient(ellipse at 50% 60%, rgba(140,225,220,.16) 0 2px, transparent 4px 38px);
+    opacity:.4;
+    animation:transitionRipple 2.2s ease-out forwards;
+}
+
+#flash.transition-horizon{
+    background:
+        radial-gradient(circle at 50% 38%, rgba(210,220,255,.55), rgba(210,220,255,0) 64%);
+}
+
+#flash.transition-horizon::before{
+    background:
+        radial-gradient(circle at 50% 22%, rgba(220,225,255,.4), transparent 24%);
+    opacity:.48;
+    animation:transitionAscend 2.3s ease-out forwards;
+}
+
+#continueBtn{
+    margin-top:60px;
+    background:transparent;
+    border:none;
+    color:#fff6ea;
+    font-size:28px;
+    letter-spacing:4px;
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transition:
+        opacity 1.5s,
+        transform .4s,
+        letter-spacing .4s,
+        text-shadow .4s;
+    text-shadow:
+        0 0 20px rgba(255,198,210,.34),
+        0 0 34px rgba(255,214,145,.18);
+}
+
+#continueBtn.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+#continueBtn:hover{
+    transform:translateY(-3px);
+    letter-spacing:8px;
+    text-shadow:
+        0 0 18px rgba(255,245,220,.8),
+        0 0 44px rgba(255,133,158,.62);
+}
+
+#musicToggle{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:50;
+    background:rgba(4,7,18,.42);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,225,197,.28);
+    border-radius:999px;
+    padding:10px 18px;
+    color:#fff6ea;
+    font-family:'Cormorant Garamond',serif;
+    font-size:15px;
+    letter-spacing:2px;
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transition:
+        opacity 1.2s ease,
+        transform .35s ease,
+        border-color .35s ease,
+        color .35s ease;
+}
+
+#musicToggle.show{
+    opacity:.82;
+    pointer-events:auto;
+}
+
+#musicToggle.playing{
+    border-color:rgba(255,198,210,.78);
+    color:white;
+    box-shadow:0 0 24px rgba(255,133,158,.22);
+}
+
+#musicToggle:hover{
+    transform:translateY(-2px);
+    opacity:1;
+}
+
+#wake{
+    position:fixed;
+    inset:0;
+    background:#000000;
+    opacity:1;
+    z-index:1000;
+    pointer-events:none;
+    transition:opacity 4s ease;
+}
+
+#wake.hidden{
+    opacity:0;
+}
+
+#languageSelect{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    z-index:30;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 2s ease;
+}
+
+#languageSelect.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+#languagePrompt{
+    color:white;
+    font-size:clamp(20px,2.4vw,32px);
+    letter-spacing:1px;
+    margin-bottom:40px;
+    text-shadow:
+        0 2px 10px rgba(0,0,0,.6),
+        0 0 20px rgba(255,255,255,.25);
+}
+
+#languageOptions{
+    display:flex;
+    gap:28px;
+}
+
+.langBtn{
+    background:rgba(4,7,18,.45);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:30px;
+    padding:14px 38px;
+    color:white;
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    letter-spacing:3px;
+    cursor:pointer;
+    transition:
+        border-color .4s,
+        transform .4s,
+        letter-spacing .4s;
+}
+
+.langBtn:hover{
+    border-color:rgba(255,255,255,.85);
+    transform:translateY(-3px);
+    letter-spacing:4px;
+}
+
+.shooting-star{
+    position:absolute;
+    width:var(--shoot-length, 220px);
+    height:2px;
+    background:linear-gradient(to right, rgba(255,255,255,0), #fff8e8, #ffc6d5);
+    transform:rotate(var(--shoot-angle, 25deg));
+    animation:shoot var(--shoot-duration, 2.2s) linear forwards;
+    opacity:.9;
+    filter:
+        drop-shadow(0 0 8px white)
+        drop-shadow(0 0 20px rgba(255,150,178,.6));
+}
+
+.castle-spark{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:#fff6d9;
+    box-shadow:
+        0 0 10px #fff6d9,
+        0 0 24px rgba(255,214,145,.72);
+    opacity:0;
+    animation:castleSpark 3.8s ease-in-out infinite;
+    animation-delay:var(--spark-delay);
+}
+
+@keyframes heartGlow{
+    0%,100%{ transform:scale(1); opacity:.75; }
+    50%{ transform:scale(1.12); opacity:1; }
+}
+
+@keyframes transitionSpin{
+    from{ transform:scale(.25) rotate(0deg); opacity:.85; }
+    to{ transform:scale(1.25) rotate(145deg); opacity:0; }
+}
+
+@keyframes transitionSweep{
+    from{ transform:translateX(-18%) scale(1.05); opacity:.92; }
+    to{ transform:translateX(18%) scale(1.1); opacity:0; }
+}
+
+@keyframes transitionRipple{
+    from{ transform:translateY(18px) scale(.84); opacity:.85; }
+    to{ transform:translateY(-10px) scale(1.24); opacity:0; }
+}
+
+@keyframes transitionAscend{
+    from{ transform:translateY(26px) scale(.9); opacity:.9; }
+    to{ transform:translateY(-32px) scale(1.18); opacity:0; }
+}
+
+@keyframes twinkle{
+    0%{ opacity:.15; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.7); }
+    100%{ opacity:.15; transform:scale(1); }
+}
+
+@keyframes cameraFloat{
+    0%{ transform:scale(1.08) translate(0px,0px); }
+    25%{ transform:scale(1.09) translate(-8px,-5px); }
+    50%{ transform:scale(1.10) translate(6px,-8px); }
+    75%{ transform:scale(1.09) translate(8px,4px); }
+    100%{ transform:scale(1.08) translate(0px,0px); }
+}
+
+@keyframes auroraDrift{
+    0%,100%{
+        transform:translateX(-12%) skewX(-12deg) scale(1);
+        opacity:.35;
+    }
+    50%{
+        transform:translateX(10%) skewX(-8deg) scale(1.12);
+        opacity:.58;
+    }
+}
+
+@keyframes moonBreath{
+    0%,100%{ transform:scale(1); opacity:.52; }
+    50%{ transform:scale(1.08); opacity:.78; }
+}
+
+@keyframes heartPulse{
+    0%,100%{ transform:scale(.94); opacity:.16; }
+    20%{ transform:scale(1.05); opacity:.34; }
+    32%{ transform:scale(.98); opacity:.22; }
+    48%{ transform:scale(1.08); opacity:.31; }
+}
+
+#heartbeat.intense{
+    animation:heartPulseIntense .86s ease-in-out infinite;
+}
+
+@keyframes heartPulseIntense{
+    0%,100%{ transform:scale(.95); opacity:.3; }
+    20%{ transform:scale(1.16); opacity:.68; }
+    32%{ transform:scale(1.0); opacity:.42; }
+    48%{ transform:scale(1.2); opacity:.62; }
+}
+
+@keyframes sceneSkyBreath{
+    0%,100%{ transform:scale(1); opacity:.48; }
+    50%{ transform:scale(1.08); opacity:.78; }
+}
+
+@keyframes gateShimmer{
+    from{ transform:scale(.74) rotate(0deg); }
+    to{ transform:scale(.74) rotate(360deg); }
+}
+
+@keyframes gateRing{
+    0%,100%{ transform:scale(.94); opacity:.42; }
+    50%{ transform:scale(1.08); opacity:.8; }
+}
+
+@keyframes gardenBloom{
+    0%,100%{ transform:translateY(0) scale(1); opacity:.52; }
+    50%{ transform:translateY(-10px) scale(1.06); opacity:.84; }
+}
+
+@keyframes lakeRipple{
+    0%,100%{ transform:translateY(16px) scale(1); opacity:.3; }
+    50%{ transform:translateY(6px) scale(1.08); opacity:.58; }
+}
+
+@keyframes waterGleam{
+    0%,100%{ transform:translateY(12px); opacity:.34; }
+    50%{ transform:translateY(-8px); opacity:.64; }
+}
+
+@keyframes promiseBridge{
+    0%,100%{ transform:translateX(-4%) scale(1); opacity:.44; }
+    50%{ transform:translateX(5%) scale(1.05); opacity:.76; }
+}
+
+@keyframes castleGlow{
+    0%,100%{ transform:scale(.98); opacity:.48; }
+    50%{ transform:scale(1.07); opacity:.82; }
+}
+
+@keyframes finaleAura{
+    0%,100%{ transform:scale(.96); opacity:.62; }
+    50%{ transform:scale(1.08); opacity:.95; }
+}
+
+@keyframes sceneOrbFloat{
+    0%,100%{
+        transform:translate3d(0,0,0) scale(.72);
+        opacity:0;
+    }
+    18%,72%{
+        opacity:.72;
+    }
+    50%{
+        transform:translate3d(var(--orb-drift), -28px, 0) scale(1);
+        opacity:.98;
+    }
+}
+
+@keyframes burstDrift{
+    from{
+        transform:translate(-50%,-50%) scale(.5);
+        opacity:1;
+    }
+    to{
+        transform:
+            translate(calc(-50% + var(--burst-dx)), calc(-50% + var(--burst-dy)))
+            scale(.08);
+        opacity:0;
+    }
+}
+
+@keyframes burstPetal{
+    from{
+        transform:translate(-50%,-50%) rotate(var(--burst-rotate)) scale(.75);
+        opacity:.95;
+    }
+    to{
+        transform:
+            translate(calc(-50% + var(--burst-dx)), calc(-50% + var(--burst-dy)))
+            rotate(calc(var(--burst-rotate) + 210deg))
+            scale(.2);
+        opacity:0;
+    }
+}
+
+@keyframes endingCardBreath{
+    0%,100%{
+        transform:scale(1);
+        box-shadow:
+            0 0 80px rgba(0,0,0,.4),
+            0 0 70px rgba(255,146,172,.2),
+            inset 0 0 0 1px rgba(255,225,197,.11);
+    }
+    50%{
+        transform:scale(1.006);
+        box-shadow:
+            0 0 80px rgba(0,0,0,.38),
+            0 0 86px rgba(255,146,172,.22),
+            inset 0 0 0 1px rgba(255,225,197,.13);
+    }
+}
+
+@keyframes endingAuraBreath{
+    0%,100%{ transform:translate(-50%,-50%) scale(.98); opacity:.28; }
+    50%{ transform:translate(-50%,-50%) scale(1.03); opacity:.56; }
+}
+
+@keyframes endingTextGlow{
+    0%,100%{
+        text-shadow:
+            0 2px 10px rgba(0,0,0,.6),
+            0 0 22px rgba(255,225,180,.5),
+            0 0 42px rgba(255,145,173,.38);
+    }
+    50%{
+        text-shadow:
+            0 2px 10px rgba(0,0,0,.55),
+            0 0 24px rgba(255,235,205,.58),
+            0 0 46px rgba(255,145,173,.36);
+    }
+}
+
+@keyframes finalePetalFall{
+    from{
+        transform:translate3d(0,-8vh,0) rotate(0deg);
+        opacity:0;
+    }
+    12%,78%{ opacity:.82; }
+    to{
+        transform:translate3d(var(--finale-drift),112vh,0) rotate(620deg);
+        opacity:0;
+    }
+}
+
+@keyframes finaleStarFloat{
+    from{
+        transform:translate3d(0,12vh,0) scale(.4);
+        opacity:0;
+    }
+    20%,72%{ opacity:.92; }
+    to{
+        transform:translate3d(var(--finale-drift),-92vh,0) scale(1.3);
+        opacity:0;
+    }
+}
+
+@keyframes castleSpark{
+    0%,100%{ transform:scale(.3); opacity:0; }
+    40%{ transform:scale(1.2); opacity:.9; }
+    68%{ transform:scale(.7); opacity:.28; }
+}
+
+@keyframes fallPetal{
+    from{
+        transform:translate3d(0,-12vh,0) rotate(0deg);
+        opacity:0;
+    }
+    12%{ opacity:.76; }
+    to{
+        transform:translate3d(var(--petal-drift),112vh,0) rotate(720deg);
+        opacity:0;
+    }
+}
+
+@keyframes floatParticle{
+    from{ transform:translateY(120vh); }
+    to{ transform:translateY(-20vh); }
+}
+
+@keyframes fog{
+    0%{ transform:translateX(-3%); }
+    50%{ transform:translateX(3%); }
+    100%{ transform:translateX(-3%); }
+}
+
+@keyframes shoot{
+    from{
+        transform:translateX(0) translateY(0) rotate(var(--shoot-angle, 25deg));
+        opacity:1;
+    }
+    to{
+        transform:translateX(var(--shoot-dx, 1359px)) translateY(var(--shoot-dy, 634px)) rotate(var(--shoot-angle, 25deg));
+        opacity:0;
+    }
+}
+
+@media (max-width:640px){
+    html,
+    body{
+        min-height:100%;
+    }
+
+    #story{
+        padding:24px 16px;
+    }
+
+    #line{
+        max-width:min(92vw,820px);
+        padding:22px 22px;
+        line-height:1.52;
+        letter-spacing:.4px;
+        font-size:clamp(22px,7vw,31px);
+    }
+
+    #continueBtn{
+        margin-top:38px;
+        font-size:22px;
+        letter-spacing:3px;
+    }
+
+    #ending{
+        justify-content:center;
+        padding:34px 18px;
+    }
+
+    #endingCard{
+        width:92vw;
+        max-height:86vh;
+        padding:34px 24px;
+    }
+
+    #endingHeart{
+        font-size:34px;
+        margin-bottom:12px;
+    }
+
+    #endingTitle{
+        font-size:clamp(25px,8vw,36px);
+        margin-bottom:18px;
+    }
+
+    #endingMessage{
+        max-width:86vw;
+        font-size:clamp(18px,5.4vw,22px);
+        line-height:1.55;
+        margin-bottom:16px;
+    }
+
+    #endingSecret{
+        max-width:84vw;
+        font-size:clamp(15px,4.5vw,18px);
+    }
+
+    #endingSignature{
+        margin-bottom:30px;
+    }
+
+    #languageOptions{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .langBtn{
+        min-width:190px;
+        padding:13px 30px;
+    }
+
+    #musicToggle{
+        right:16px;
+        bottom:16px;
+        padding:9px 14px;
+        font-size:13px;
+    }
+}
+
+@media (max-height:620px){
+    #story{
+        justify-content:flex-start;
+        padding-top:16vh;
+    }
+
+    #line{
+        line-height:1.45;
+    }
+
+    #continueBtn{
+        margin-top:28px;
+    }
+}
